@@ -44,7 +44,10 @@ jobs:
 
       - name: Afficher l'erreur
         if: always()
-        run: tail -n 60 build.log
+        run: |
+          grep -n -A25 "What went wrong" build.log | head -n 50 || true
+          echo "=== FIN DU LOG ==="
+          tail -n 25 build.log
 
       - uses: actions/upload-artifact@v4
         with:
